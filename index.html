@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Maestro de Inteligencia Comercial - SCP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; scroll-behavior: smooth; }
+        .section-card { background: white; border-radius: 24px; box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.04); margin-bottom: 3rem; padding: 2.5rem; border: 1px solid #f1f5f9; transition: all 0.3s ease; }
+        .section-card:hover { transform: translateY(-4px); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08); }
+        h1, h2, h3 { color: #1e3a8a; }
+        .badge { background: #dbeafe; color: #1e40af; padding: 6px 14px; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+        
+        /* Step Indicators */
+        .quote-flow-step { position: relative; padding-left: 3.5rem; margin-bottom: 1.5rem; }
+        .quote-flow-step::before { content: ''; position: absolute; left: 0; top: 0; width: 36px; height: 36px; background: #1e40af; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 800; box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25); }
+        .step-1::before { content: '1'; }
+        .step-2::before { content: '2'; }
+        .step-3::before { content: '3'; }
+        .step-4::before { content: '4'; }
+        
+        /* Dashboard Elements */
+        .dash-metric { background: white; border: 1px solid #e2e8f0; border-radius: 20px; padding: 1.5rem; position: relative; overflow: hidden; }
+        .dash-metric::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 4px; background: #3b82f6; opacity: 0.2; }
+        .progress-bar { height: 10px; background: #f1f5f9; border-radius: 10px; overflow: hidden; margin: 12px 0; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #2563eb); border-radius: 10px; }
+        
+        .code-block { background: #0f172a; border-radius: 16px; padding: 1.5rem; font-family: 'Fira Code', monospace; font-size: 0.85rem; color: #94a3b8; overflow-x: auto; border: 1px solid #1e293b; }
+        .ai-tool-card { border-radius: 16px; border: 1px solid #e2e8f0; padding: 1rem; background: #ffffff; transition: border 0.2s; }
+        .ai-tool-card:hover { border-color: #3b82f6; }
+    </style>
+</head>
+<body class="p-4 md:p-12 lg:p-16">
+
+    <header class="max-w-7xl mx-auto mb-16 text-center">
+        <div class="flex justify-center mb-6">
+            <span class="badge">Unidad de Inteligencia Comercial SCP</span>
+        </div>
+        <h1 class="text-5xl md:text-6xl font-extrabold tracking-tighter mb-6 text-slate-900 leading-tight">
+            Estrategia de Transformación <br><span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-600">Inteligente y Operativa 2026</span>
+        </h1>
+        <p class="text-xl text-slate-500 max-w-4xl mx-auto leading-relaxed">
+            Integración de IA predictiva, orquestación de datos B2B y optimización logística para el liderazgo en el mercado de conversión de papel.
+        </p>
+    </header>
+
+    <main class="max-w-7xl mx-auto">
+
+        <!-- 0. PREMISA ESTRATÉGICA -->
+        <div class="section-card border-t-8 border-t-red-600">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="p-4 bg-red-50 rounded-2xl text-red-600">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h2 class="text-3xl font-bold">0. Premisa: Logística Dicta Rentabilidad</h2>
+            </div>
+            <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                Nuestra ventaja no es el producto <em>commodity</em>, es la <strong>Matriz de Costos Logísticos</strong>. En SCP, el precio final está indexado a la eficiencia de entrega y el volumen de carga.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p class="text-sm font-bold text-red-800 mb-2 uppercase">Geofencing Logístico</p>
+                    <p class="text-xs text-slate-500">Precios automáticos basados en el radio de entrega desde planta.</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p class="text-sm font-bold text-red-800 mb-2 uppercase">Clústeres de Valor</p>
+                    <p class="text-xs text-slate-500">Prospección en zonas donde el flete impacta < 5% del valor total.</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p class="text-sm font-bold text-red-800 mb-2 uppercase">Venta Directa</p>
+                    <p class="text-xs text-slate-500">Foco en Distribuidores y Hoteles para asegurar flujo de caja.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. PROSPECCIÓN B2B -->
+        <div class="section-card border-t-8 border-t-blue-600">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3 text-blue-900">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                1. Prospección Inteligente B2B
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8 mb-10">
+                <div class="bg-blue-50 p-6 rounded-3xl border border-blue-100">
+                    <h3 class="font-bold text-sm text-blue-800 uppercase tracking-widest mb-4">Metodología & Fuentes</h3>
+                    <ul class="text-sm space-y-3 text-slate-600">
+                        <li>• <strong>Ingeniería Inversa:</strong> Localizamos distribuidores de químicos con debilidad en papel.</li>
+                        <li>• <strong>Fuentes:</strong> Google Maps (M2 Bodega), Aduanas (Código 4818.10), y Mystery Shopping.</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-900 p-6 rounded-3xl text-white">
+                    <h3 class="font-bold text-sm text-blue-400 uppercase tracking-widest mb-4">Estrategia de Acercamiento</h3>
+                    <p class="text-sm font-light leading-relaxed italic">
+                        "No ofrecemos papel; ofrecemos **Garantía de Suministro**. Solicitamos comparativa de gramaje frente a competencia y optimizamos rutas de entrega compartidas."
+                    </p>
+                </div>
+            </div>
+            
+            <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-500 font-bold uppercase text-[10px] tracking-widest">
+                        <tr><th class="p-4">Target Principal</th><th class="p-4 text-center">Consumo Est.</th><th class="p-4">Justificación</th></tr>
+                    </thead>
+                    <tbody class="text-slate-600 divide-y divide-slate-100">
+                        <tr><td class="p-4 font-bold">1. CleanMex Distribuidores</td><td class="p-4 text-center font-bold text-blue-700">45 T/mes</td><td>Cercanía Zona A; impacto logístico nulo.</td></tr>
+                        <tr><td class="p-4 font-bold">2. Hotel Riviera Palace</td><td class="p-4 text-center font-bold text-blue-700">18 T/mes</td><td>SKU Premium; venta directa sin intermediario.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 2. INTELIGENCIA DE COMPETENCIA -->
+        <div class="section-card border-t-8 border-t-amber-500">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <svg class="w-8 h-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                2. Inteligencia de Competencia
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 border border-slate-100 rounded-2xl bg-slate-50/50">
+                    <h4 class="font-bold text-blue-800 mb-2">KCP</h4>
+                    <p class="text-xs text-slate-500">Premium. Procesos rígidos. 48h para cotizar.</p>
+                </div>
+                <div class="p-6 border border-slate-100 rounded-2xl bg-slate-50/50">
+                    <h4 class="font-bold text-blue-800 mb-2">Georgia-Pacific</h4>
+                    <p class="text-xs text-slate-500">Especialistas en Salud. Tecnología cerrada.</p>
+                </div>
+                <div class="p-6 border border-slate-100 rounded-2xl bg-slate-50/50">
+                    <h4 class="font-bold text-blue-800 mb-2">Copamex</h4>
+                    <p class="text-xs text-slate-500">Volumen masivo. Precios agresivos en genéricos.</p>
+                </div>
+            </div>
+            <div class="mt-8 p-6 bg-amber-50 rounded-2xl border border-amber-100">
+                <p class="text-sm font-bold text-amber-900">Nuestra Diferenciación:</p>
+                <p class="text-sm text-amber-800 italic">"Agilidad operativa. Cotizamos y cerramos OC en 5 minutos mientras ellos siguen en procesos internos."</p>
+            </div>
+        </div>
+
+        <!-- 3. INTELIGENCIA DE PROVEEDURÍA -->
+        <div class="section-card border-t-8 border-t-emerald-600">
+            <div class="flex justify-between items-start mb-8">
+                <h2 class="text-3xl font-bold flex items-center gap-3 text-emerald-900">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    3. Inteligencia de Proveeduría: Meta -8%
+                </h2>
+                <div class="bg-emerald-600 text-white px-5 py-2 rounded-2xl font-black text-2xl shadow-lg shadow-emerald-200">-8%</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="font-bold text-slate-800 mb-2">Búsqueda de Alternativos:</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">Importación directa desde molinos en <strong>Brasil y Chile</strong> para celulosa Short Fiber. Convenios locales de economía circular para scrap blanco.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 mb-2">Riesgo Logístico:</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">Evaluación de <em>Port Congestion</em> en Manzanillo/Santos y monitoreo GPS de rutas con alto índice delictivo.</p>
+                    </div>
+                </div>
+                <div class="bg-emerald-50 p-6 rounded-3xl border border-emerald-100">
+                    <h4 class="text-xs font-bold text-emerald-800 uppercase mb-4 text-center">Comparativa Técnica & KPIs</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-xs font-bold"><span>Landed Cost (USD/Ton)</span> <span class="text-emerald-600">$X,XXX</span></div>
+                        <div class="flex justify-between text-xs font-bold"><span>Gramaje (Precisión ±1%)</span> <span class="text-emerald-600">98% Adherencia</span></div>
+                        <div class="flex justify-between text-xs font-bold"><span>OTIF Provider</span> <span class="text-emerald-600">95.5%</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. STACK TECNOLÓGICO IA (EXPANDIDO) -->
+        <div class="section-card border-t-8 border-t-indigo-600">
+            <h2 class="text-3xl font-bold mb-10 flex items-center gap-3 text-indigo-900">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                4. Herramientas IA & Automatización
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+                <!-- Herramientas Base -->
+                <div class="ai-tool-card">
+                    <span class="text-2xl mb-2 block">⚡</span>
+                    <h4 class="font-bold text-sm">n8n / Make</h4>
+                    <p class="text-[11px] text-slate-500 leading-snug">Orquestación de flujos de datos masivos y conexión nativa con CRMs.</p>
+                </div>
+                <div class="ai-tool-card">
+                    <span class="text-2xl mb-2 block">🧠</span>
+                    <h4 class="font-bold text-sm">Gemini / GPT-4o</h4>
+                    <p class="text-[11px] text-slate-500 leading-snug">Generación de propuestas comerciales personalizadas y análisis de sentimientos en llamadas.</p>
+                </div>
+                <div class="ai-tool-card">
+                    <span class="text-2xl mb-2 block">🔍</span>
+                    <h4 class="font-bold text-sm">Perplexity</h4>
+                    <p class="text-[11px] text-slate-500 leading-snug">Investigación de mercado en tiempo real sobre movimientos de la competencia.</p>
+                </div>
+                <!-- Nuevas Herramientas Funcionales -->
+                <div class="ai-tool-card border-blue-200 bg-blue-50/20">
+                    <span class="text-2xl mb-2 block">📉</span>
+                    <h4 class="font-bold text-sm text-blue-900">FB Prophet</h4>
+                    <p class="text-[11px] text-slate-500 leading-snug">Análisis predictivo de series de tiempo para pronosticar picos de demanda y evitar quiebres de stock.</p>
+                </div>
+                <div class="ai-tool-card border-blue-200 bg-blue-50/20">
+                    <span class="text-2xl mb-2 block">👁️</span>
+                    <h4 class="font-bold text-sm text-blue-900">Computer Vision</h4>
+                    <p class="text-[11px] text-slate-500 leading-snug">IA de análisis de imagen para control de calidad en línea (detección automática de defectos en gramaje).</p>
+                </div>
+                <div class="ai-tool-card border-blue-200 bg-blue-50/20">
+                    <span class="text-2xl mb-2 block">📑</span>
+                    <h4 class="font-bold text-sm text-blue-900">Claude RAG</h4>
+                    <p class="text-[11px] text-slate-500 leading-snug">Procesamiento de bases de licitaciones gubernamentales de +500 páginas para detectar requisitos clave en segundos.</p>
+                </div>
+            </div>
+
+            <div class="p-8 bg-slate-900 rounded-3xl text-white">
+                <h3 class="text-xs font-bold text-blue-400 uppercase tracking-[0.2em] mb-6">Proceso Autónomo Mensual</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs">
+                    <div>
+                        <p class="font-bold text-blue-200 mb-2">Triggers por Resultados:</p>
+                        <p class="opacity-70 leading-relaxed italic">"Si el ahorro MP cae del 5%, el sistema dispara un scraping automático de nuevos proveedores en Asia y genera una tabla comparativa enviada al correo del CFO."</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="p-3 border border-slate-700 rounded-xl bg-slate-800">IF (lead_score > 95) ➜ Auto_Email();</div>
+                        <div class="p-3 border border-slate-700 rounded-xl bg-slate-800">IF (stock < 15%) ➜ Alert_Supply();</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COTIZADOR IA -->
+        <div class="section-card border-t-8 border-t-indigo-400">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+                Cotizador Inteligente SCP
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8 mb-10">
+                <div class="p-8 bg-indigo-50 rounded-3xl border border-indigo-100">
+                    <h3 class="font-black text-indigo-900 mb-4 text-xs uppercase tracking-widest">Portal B2B Auto-Gestionable</h3>
+                    <p class="text-xs text-indigo-700 leading-relaxed mb-6">Genera Órdenes de Compra (OC) vinculantes con flete real incluido en menos de 60 segundos.</p>
+                    <button class="w-full bg-indigo-600 text-white font-bold py-4 rounded-2xl shadow-xl hover:bg-indigo-700 transition transform active:scale-95">Demo: Generar Orden de Compra</button>
+                </div>
+                <div class="p-8 bg-slate-100 rounded-3xl border border-slate-200 flex flex-col justify-center">
+                    <h3 class="font-black text-slate-800 mb-4 text-xs uppercase tracking-widest">Control Interno (EBITDA)</h3>
+                    <p class="text-xs text-slate-600 italic">Simulación de márgenes en tiempo real ajustando costos de flete y variaciones del precio spot de la celulosa.</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-between gap-4">
+                <div class="quote-flow-step step-1"><p class="text-[10px] font-bold">Configuración</p></div>
+                <div class="quote-flow-step step-2"><p class="text-[10px] font-bold">IA Logística</p></div>
+                <div class="quote-flow-step step-3"><p class="text-[10px] font-bold">PDF Vinculante</p></div>
+                <div class="quote-flow-step step-4" style="border:none;"><p class="text-[10px] font-bold text-green-700">Recompra (1-Click)</p></div>
+            </div>
+        </div>
+
+        <!-- 5. DASHBOARD EJECUTIVO (RESTAURADO & MEJORADO) -->
+        <div id="dashboard" class="section-card border-t-8 border-t-blue-500">
+            <div class="flex justify-between items-center mb-10">
+                <div>
+                    <h2 class="text-3xl font-bold text-blue-900">5. Dashboard Ejecutivo de Dirección</h2>
+                    <p class="text-xs text-slate-500 mt-1 uppercase tracking-widest font-bold">Corte Mensual: Marzo 2026</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="flex items-center gap-1 text-[10px] font-black text-green-600 bg-green-50 px-3 py-1.5 rounded-full border border-green-100">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> CONECTADO
+                    </span>
+                </div>
+            </div>
+
+            <!-- KPIs Principales -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div class="dash-metric">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Ahorro Estructural MP</p>
+                    <div class="flex items-baseline gap-1">
+                        <p class="text-4xl font-black text-blue-600 italic">5.4%</p>
+                        <p class="text-xs text-green-500 font-bold">▲ 1.2%</p>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 67%"></div></div>
+                    <p class="text-[9px] text-slate-400">Meta: 8% anual</p>
+                </div>
+                <div class="dash-metric">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Ventas Tons (Lead Pipe)</p>
+                    <p class="text-4xl font-black text-slate-800 italic">142.5</p>
+                    <p class="text-[10px] text-blue-600 mt-2 font-bold uppercase underline">12 Prospectos AAA Activos</p>
+                </div>
+                <div class="dash-metric">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">EBITDA Logístico Prom.</p>
+                    <p class="text-4xl font-black text-green-600 italic">18.4%</p>
+                    <p class="text-[9px] text-slate-500 mt-2">Optimizado vía Geofencing</p>
+                </div>
+                <div class="dash-metric">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Índice Precio vs Comp.</p>
+                    <p class="text-4xl font-black text-red-500 italic">0.92</p>
+                    <p class="text-[9px] text-slate-500 mt-2">Nivel de competitividad agresivo</p>
+                </div>
+            </div>
+
+            <!-- Gráficas y Listas -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Scoring Table -->
+                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100">
+                    <h3 class="text-xs font-black text-slate-800 mb-6 uppercase tracking-widest flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span> Top 3 Leads con Mayor Probabilidad
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-white rounded-2xl shadow-sm border-l-8 border-green-500">
+                            <div>
+                                <p class="text-xs font-black text-slate-800">Hotel Grand Riviera</p>
+                                <p class="text-[10px] text-slate-400 uppercase font-bold">Zona A | Cancún</p>
+                            </div>
+                            <span class="text-xs font-black text-green-600 italic">96/100 IA Score</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-white rounded-2xl shadow-sm border-l-8 border-green-500">
+                            <div>
+                                <p class="text-xs font-black text-slate-800">CleanMex Distribuidores</p>
+                                <p class="text-[10px] text-slate-400 uppercase font-bold">Zona A | CDMX</p>
+                            </div>
+                            <span class="text-xs font-black text-green-600 italic">89/100 IA Score</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-white rounded-2xl shadow-sm border-l-8 border-amber-400">
+                            <div>
+                                <p class="text-xs font-black text-slate-800">Moteles SleepNow</p>
+                                <p class="text-[10px] text-slate-400 uppercase font-bold">Zona B | Z. Norte</p>
+                            </div>
+                            <span class="text-xs font-black text-amber-500 italic">74/100 IA Score</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alertas Inteligentes -->
+                <div class="p-8 bg-indigo-900 rounded-3xl text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <h3 class="text-xs font-black mb-6 uppercase tracking-widest text-indigo-300">Inteligencia Aduanal & Riesgo</h3>
+                    <div class="bg-indigo-800/50 p-5 rounded-2xl border border-indigo-700 mb-6">
+                        <p class="text-[10px] font-black underline mb-2 tracking-widest text-blue-300 italic">ALERTA STOCK-OUT COMPETENCIA:</p>
+                        <p class="text-[11px] leading-relaxed opacity-90 italic">
+                            KCP presenta caída del 22% en importación de celulosa virgen (Código 4703.21). Oportunidad crítica de sustitución en sector institucional en los próximos 15 días.
+                        </p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-[11px] border-b border-indigo-800 pb-1">
+                            <span class="opacity-60 uppercase font-bold tracking-tighter">Precio Celulosa BR</span>
+                            <span class="font-bold text-green-400 tracking-widest">$1.24 ▼ 2%</span>
+                        </div>
+                        <div class="flex justify-between text-[11px] border-b border-indigo-800 pb-1">
+                            <span class="opacity-60 uppercase font-bold tracking-tighter">Flete Marítimo Z. Pacific</span>
+                            <span class="font-bold text-red-400 tracking-widest">$3.4K ▲ 8%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. INGENIERÍA DE DATOS & TÉCNICA -->
+        <div class="section-card border-t-8 border-t-slate-800">
+            <h2 class="text-3xl font-bold mb-10 flex items-center gap-3 text-slate-800">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                6. Ingeniería de Datos & Modelado Predictivo
+            </h2>
+            
+            <div class="mb-12">
+                <h3 class="text-xs font-black text-slate-500 uppercase tracking-widest mb-4 italic">6.1 Modelo de Scoring Predictivo (IA Probability)</h3>
+                <div class="code-block text-center italic text-blue-400 font-bold">
+                    P = (Consumo_Est * 0.3) + (Margen_Logístico * 0.4) + (Historial_Pago * 0.2) + (Afinidad_SKU * 0.1)
+                </div>
+                <p class="text-[10px] text-slate-400 mt-4 text-center">*El peso 0.4 de Margen Logístico es el driver principal para asegurar rentabilidad de flujo.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10 mb-12">
+                <div>
+                    <h3 class="text-xs font-black text-slate-500 uppercase tracking-widest mb-4 italic">6.2 Estructura de Base de Datos SCP_INTEL</h3>
+                    <div class="space-y-2">
+                        <div class="p-4 border rounded-2xl bg-slate-50 text-[11px] font-mono shadow-sm">
+                            <strong class="text-blue-700">PROSPECTS:</strong> ID, Lat_Long, Area_Bodega_M2, SKU_Prefer, Score_IA
+                        </div>
+                        <div class="p-4 border rounded-2xl bg-slate-50 text-[11px] font-mono shadow-sm">
+                            <strong class="text-blue-700">MARKET_WATCH:</strong> Comp_ID, Import_Vol, Spot_Price_Date, Market_Sentiment
+                        </div>
+                        <div class="p-4 border rounded-2xl bg-slate-50 text-[11px] font-mono shadow-sm">
+                            <strong class="text-blue-700">SUPPLY_LOG:</strong> SKU_ID, Stock_Real, Costo_Landed, OTIF_Prov
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-900 rounded-3xl p-8">
+                    <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4 italic">6.3 Simulación de Consumo Estimado</h3>
+                    <div class="code-block text-[10px] leading-relaxed border-none">
+                        // Modelo SCP Institucional<br>
+                        Consumo_Anual = (Capacidad_Instalada * Factor_Ocupacion * Tasa_Desperdicio_IA) / Eficiencia_SKU;<br><br>
+                        <span class="text-slate-500">// Ejemplo Hotelero: 150g persona/día * 30.4 días.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. ESCALABILIDAD GLOBAL -->
+        <div class="section-card border-t-8 border-t-slate-400 bg-slate-50">
+            <h2 class="text-3xl font-bold mb-10 flex items-center gap-3 text-slate-600">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                7. Visión de Escalabilidad Global
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-[40px] border border-slate-200 shadow-sm hover:border-blue-500 transition">
+                    <h3 class="font-black text-blue-800 text-xs uppercase mb-4 italic tracking-widest">Portal Proveedores (VMI)</h3>
+                    <p class="text-[11px] text-slate-500 leading-relaxed font-medium">Apertura de inventario para subasta inversa. Proveedores compiten por rellenar stock bajando precios al ver nuestra recurrencia real.</p>
+                </div>
+                <div class="bg-white p-8 rounded-[40px] border border-slate-200 shadow-sm hover:border-blue-500 transition">
+                    <h3 class="font-black text-blue-800 text-xs uppercase mb-4 italic tracking-widest">E-commerce B2C</h3>
+                    <p class="text-[11px] text-slate-500 leading-relaxed font-medium">Lanzamiento de marca SCP directo al hogar usando la misma inteligencia logística de última milla para rentabilizar el ruteo.</p>
+                </div>
+                <div class="bg-white p-8 rounded-[40px] border border-slate-200 shadow-sm hover:border-blue-500 transition">
+                    <h3 class="font-black text-blue-800 text-xs uppercase mb-4 italic tracking-widest">Exportación Proactiva</h3>
+                    <p class="text-[11px] text-slate-500 leading-relaxed font-medium">Réplica del modelo de inteligencia aduanal para detectar nichos vacíos en LATAM y expandir SCP con datos validados.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="max-w-7xl mx-auto mt-16 pb-24 text-center border-t border-slate-200 pt-12">
+        <p class="text-[11px] font-black text-slate-400 uppercase tracking-[0.4em] italic mb-4">SCP Intelligence Unit - Documento Confidencial 2026</p>
+        <p class="text-[10px] text-slate-400">© Sola Converting Paper | IA-Powered Operations</p>
+    </footer>
+
+</body>
+</html>
